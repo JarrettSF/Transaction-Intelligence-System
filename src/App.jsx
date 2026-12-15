@@ -99,3 +99,30 @@ final_revenue.average_transaction = final_revenue.total_revenue / count;
 return final_revenue
 
 }
+
+//returns an object containing completed revenue grouped by category
+function analyze_categories(transactions){
+
+    if (transactions === null){
+        return 0
+    }
+
+let categories = {
+    
+}
+
+for (let i = 0; i < transactions.length; i++){
+
+if (transactions[i]["status"] === "completed"){
+
+if (transactions[i]["category"] in categories) {
+
+
+
+}
+ 
+}
+
+}
+
+}
