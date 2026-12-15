@@ -1,6 +1,6 @@
 Transaction Intelligence System
 
-JavaScript and React system developed mainly to strengthen my fundamentals.
+An interactive transaction analytics dashboard built with React and JavaScript. Processes transaction data to present revenue metrics, transaction summaries, category performance, and customer spending insights. Features dynamic data rendering, reusable components, and interactive transaction filtering.
 
-The application so far accepts arguments for functions that dynamically analyze the input. The frontend will introduce the application and accept user inputs. The data will then enter the functions and produce output consistent with professional expectations for a variety of transaction data analysis.
+**Technologies:** React, JavaScript, HTML, CSS.
 
