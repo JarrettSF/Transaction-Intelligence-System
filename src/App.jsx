@@ -124,7 +124,7 @@ function analyze_categories(transactions){
 
     return categories;
 }
-
+//returns customers and what they have spent and also returns the highest buyer and their name
 function analyze_customers(transactions){
 
 if (transactions === null){
@@ -134,7 +134,6 @@ if (transactions === null){
 let results = {
     
    unique_customers: {
-
 
    },
 
@@ -170,5 +169,15 @@ if (results.unique_customers[transactions[i]["customer"]] > results.highest_buye
 }
  
 return results
+
+}
+//returns records matching conditions set by the caller
+
+function shot_caller(){
+
+
+
+    
+
 
 }
