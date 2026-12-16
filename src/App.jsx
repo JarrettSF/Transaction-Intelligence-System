@@ -138,7 +138,7 @@ let results = {
 
    },
 
-   highest_buyers: {
+   highest_buyer: {
 
     name: " ",
     high: 0
@@ -159,9 +159,9 @@ if (transactions[i]["status"] === "completed"){
 
 results.unique_customers[transactions[i]["customer"]] += transactions[i]["amount"];
 
-if (results.unique_customers[transactions[i]["customer"]] > results.highest_buyers.high){
-     results.highest_buyers.high = results.unique_customers[transactions[i]["customer"]];
-     results.highest_buyers.name = transactions[i]["customer"];
+if (results.unique_customers[transactions[i]["customer"]] > results.highest_buyer.high){
+     results.highest_buyer.high = results.unique_customers[transactions[i]["customer"]];
+     results.highest_buyer.name = transactions[i]["customer"];
 
     }
 
