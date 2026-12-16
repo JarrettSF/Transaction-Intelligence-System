@@ -104,25 +104,71 @@ return final_revenue
 function analyze_categories(transactions){
 
     if (transactions === null){
-        return 0
+        return 0;
     }
 
-let categories = {
-    
+    let categories = {};
+
+    for (let i = 0; i < transactions.length; i++){
+
+     if (transactions[i]["status"] === "completed"){
+
+    if (!(transactions[i]["category"] in categories)){
+                categories[transactions[i]["category"]] = 0;
+            }
+
+    categories[transactions[i]["category"]] += transactions[i]["amount"];
+
+        }
+    }
+
+    return categories;
 }
+
+function analyze_customers(transactions){
+
+if (transactions === null){
+    return null
+}
+
+let results = {
+    
+   unique_customers: {
+
+
+   },
+
+   highest_buyers: {
+
+    name: " ",
+    high: 0
+
+   }
+
+};
 
 for (let i = 0; i < transactions.length; i++){
 
+if (!(transactions[i]["customer"] in results.unique_customers)){
+
+    results.unique_customers[transactions[i]["customer"]] = 0;
+    
+}
+
 if (transactions[i]["status"] === "completed"){
 
-if (transactions[i]["category"] in categories) {
+results.unique_customers[transactions[i]["customer"]] += transactions[i]["amount"];
 
+if (results.unique_customers[transactions[i]["customer"]] > results.highest_buyers.high){
+     results.highest_buyers.high = results.unique_customers[transactions[i]["customer"]];
+     results.highest_buyers.name = transactions[i]["customer"];
 
+    }
+
+}
 
 }
  
-}
-
-}
+return results
 
 }
