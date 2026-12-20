@@ -171,13 +171,76 @@ if (results.unique_customers[transactions[i]["customer"]] > results.highest_buye
 return results
 
 }
+
 //returns records matching conditions set by the caller
+function shot_caller(transactions, status){
 
-function shot_caller(){
+    if ( transactions === null ){
+    return null
+}
 
+   let data_set = []
 
+for (let i = 0; i < transactions.length; i++){
 
-    
+if (transactions[i]["status"] === status){
+
+    data_set.push(transactions[i]);
+
+}
+
+}
+
+return data_set
+
+}
+
+function spending_analysi(transactions){
+
+if (transactions === null){
+    return null
+}
+
+let persons = {
 
 
 }
+for (let i = 0; i < transactions.length; i++){
+
+
+if (transactions[i]["status"] === "completed"){
+
+if (!(transactions[i]["customer"] in persons)){
+
+    persons[transactions[i]["customer"]] = {
+                    revenue: transactions[i]["amount"],
+                    total: 1
+                 }}
+
+                 else {
+                    persons[transactions[i]["customer"]]["revenue"] += transactions[i]["amount"]
+                    persons[transactions[i]["customer"]]["total"] +=1
+                }}
+}
+
+
+for (person in persons){
+
+persons[person]["average"] =  persons[person]["revenue"] / persons[person]["total"];
+}
+
+let highest = 0;
+let name = null;
+
+for (person in persons){
+
+if ( persons[person]["revenue"] > highest){
+    highest = persons[person]["revenue"];
+    name = person;
+
+}}
+return name
+        }
+
+
+
