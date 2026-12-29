@@ -1,14 +1,34 @@
 transactions = [
     {"id": "T1001", "customer": "Ava", "category": "Electronics", "amount": 249.99, "status": "completed"},
-    {"id": "T1002", "customer": "Liam", "category": "Office", "amount": 89.50, "status": "completed"},
-    {"id": "T1003", "customer": "Ava", "category": "Electronics", "amount": 129.99, "status": "pending"},
-    {"id": "T1004", "customer": "Noah", "category": "Furniture", "amount": 450.00, "status": "completed"},
-    {"id": "T1005", "customer": "Mia", "category": "Office", "amount": 35.00, "status": "refunded"},
-    {"id": "T1006", "customer": "Liam", "category": "Electronics", "amount": 199.99, "status": "completed"},
-    {"id": "T1007", "customer": "Zoe", "category": "Furniture", "amount": 275.00, "status": "pending"},
-    {"id": "T1008", "customer": "Noah", "category": "Office", "amount": 120.00, "status": "completed"},
-    {"id": "T1009", "customer": "Mia", "category": "Electronics", "amount": 79.99, "status": "completed"},
-    {"id": "T1010", "customer": "Ava", "category": "Furniture", "amount": 310.00, "status": "completed"}
+    {"id": "T1002", "customer": "Liam", "category": "Clothing", "amount": 89.50, "status": "completed"},
+    {"id": "T1003", "customer": "Emma", "category": "Groceries", "amount": 45.75, "status": "pending"},
+    {"id": "T1004", "customer": "Noah", "category": "Electronics", "amount": 599.99, "status": "completed"},
+    {"id": "T1005", "customer": "Ava", "category": "Groceries", "amount": 32.40, "status": "completed"},
+    {"id": "T1006", "customer": "Sophia", "category": "Clothing", "amount": 120.00, "status": "refunded"},
+    {"id": "T1007", "customer": "Liam", "category": "Electronics", "amount": 349.99, "status": "completed"},
+    {"id": "T1008", "customer": "Mason", "category": "Groceries", "amount": 67.25, "status": "completed"},
+    {"id": "T1009", "customer": "Emma", "category": "Clothing", "amount": 75.00, "status": "completed"},
+    {"id": "T1010", "customer": "Noah", "category": "Groceries", "amount": 28.99, "status": "pending"},
+    {"id": "T1011", "customer": "Ava", "category": "Electronics", "amount": 899.99, "status": "completed"},
+    {"id": "T1012", "customer": "Sophia", "category": "Groceries", "amount": 54.30, "status": "completed"},
+    {"id": "T1013", "customer": "Mason", "category": "Clothing", "amount": 149.99, "status": "completed"},
+    {"id": "T1014", "customer": "Liam", "category": "Groceries", "amount": 38.50, "status": "refunded"},
+    {"id": "T1015", "customer": "Emma", "category": "Electronics", "amount": 429.99, "status": "completed"},
+    {"id": "T1016", "customer": "Noah", "category": "Clothing", "amount": 95.00, "status": "completed"},
+    {"id": "T1017", "customer": "Ava", "category": "Clothing", "amount": 110.00, "status": "pending"},
+    {"id": "T1018", "customer": "Sophia", "category": "Electronics", "amount": 699.99, "status": "completed"},
+    {"id": "T1019", "customer": "Mason", "category": "Groceries", "amount": 82.75, "status": "completed"},
+    {"id": "T1020", "customer": "Liam", "category": "Clothing", "amount": 159.99, "status": "completed"},
+    {"id": "T1021", "customer": "Emma", "category": "Groceries", "amount": 41.25, "status": "refunded"},
+    {"id": "T1022", "customer": "Noah", "category": "Electronics", "amount": 799.99, "status": "completed"},
+    {"id": "T1023", "customer": "Sophia", "category": "Clothing", "amount": 135.50, "status": "completed"},
+    {"id": "T1024", "customer": "Mason", "category": "Electronics", "amount": 529.99, "status": "pending"},
+    {"id": "T1025", "customer": "Ava", "category": "Groceries", "amount": 62.80, "status": "completed"},
+    {"id": "T1026", "customer": "Liam", "category": "Electronics", "amount": 459.99, "status": "completed"},
+    {"id": "T1027", "customer": "Emma", "category": "Clothing", "amount": 89.99, "status": "completed"},
+    {"id": "T1028", "customer": "Noah", "category": "Groceries", "amount": 73.40, "status": "completed"},
+    {"id": "T1029", "customer": "Sophia", "category": "Electronics", "amount": 899.50, "status": "refunded"},
+    {"id": "T1030", "customer": "Mason", "category": "Clothing", "amount": 199.99, "status": "completed"},
 ]
 
 //returns transaction totals, and identifies how many were completed versus pending or refunded
@@ -194,7 +214,7 @@ if (transactions[i]["status"] === status){
 return data_set
 
 }
-
+// returns highest spending customers name
 function spending_analysi(transactions){
 
 if (transactions === null){
@@ -242,5 +262,38 @@ if ( persons[person]["revenue"] > highest){
 return name
         }
 
+// returns the id of duplicate transactions in list
+function listed_duplicates(transactions){
 
+let duplicates = {
 
+}
+
+let dupes = [];
+
+for (let i = 0; i < transactions.length; i++){
+
+if (!(transactions[i]["id"]) in duplicates)){
+
+    duplicates[transactions[i]["id"]] = 1;
+}
+
+else {
+    duplicates[transactions[i]["id"]] += 1;
+}
+
+}
+
+for (let duplicate in duplicates){
+
+if (duplicates[duplicate] > 1){
+
+dupes.push(duplicate);
+
+}
+
+}
+
+return dupes
+
+}
